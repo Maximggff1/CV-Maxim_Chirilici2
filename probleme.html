@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probleme — Stagiu Practică</title>
+    <link rel="stylesheet" href="probleme.css">
+</head>
+<body>
+    <aside>
+        <a href="index.html" class="back-home">&#8592; Acasă</a>
+    </aside>
+    <main>
+        <header>
+            <h1>PROBLEME REZOLVATE</h1>
+            <p><strong>Stagiar:</strong> Chirilici Maxim | <strong>Anul școlar:</strong> 2025-2026</p>
+        </header>
+
+        <!-- Problema 1 -->
+        <div class="problem-card" id="p1">
+            <div class="problem-header" onclick="toggle('body1', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">01</span>
+                    <div>
+                        <p class="problem-title">Problema m1.3</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body1">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Fișierul date.in conține mai multe caractere, să se afișeze cea mai lungă secvență de caractere
+identice. Dacă sunt mai multe secvențe, se va afișa prima.
+Exemplu: Date de intrare: aabsssdadaaab; Date de ieșire: sss.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::ifstream fin("date.in");
+    if (!fin) {
+        std::cerr &lt;&lt; "Nu s-a putut deschide fișierul date.in" &lt;&lt; std::endl;
+        return 1;
+    }
+
+    std::string text;
+    fin >> text;
+
+    int max_length = 1;
+    int current_length = 1;
+    char max_char = text[0];
+    char current_char = text[0];
+    int max_start_index = 0;
+    int current_start_index = 0;
+
+    for (size_t i = 1; i &lt; text.size(); ++i) {
+        if (text[i] == text[i - 1]) {
+            current_length++;
+        } else {
+            if (current_length > max_length) {
+                max_length = current_length;
+                max_char = text[i - 1];
+                max_start_index = current_start_index;
+            }
+            current_char = text[i];
+            current_length = 1;
+            current_start_index = i;
+        }
+    }
+
+    if (current_length > max_length) {
+        max_length = current_length;
+        max_char = text[text.size() - 1];
+        max_start_index = current_start_index;
+    }
+
+    std::cout &lt;&lt; text.substr(max_start_index, max_length) &lt;&lt; std::endl;
+
+    return 0;
+}
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m1.3.png" alt="Rezultatul execuției m1.3">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 2 -->
+        <div class="problem-card" id="p2">
+            <div class="problem-header" onclick="toggle('body2', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">02</span>
+                    <div>
+                        <p class="problem-title">Problema m2.7</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body2">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Hrubele de la Cricova. După o vizită la renumitele hrube de la Cricova un informatician a
+construit un robot care funcționează într-un câmp divizat în pătrățele (fig. 1). Robotul poate executa
+doar instrucțiunile SUS, JOS, DREAPTA, STÂNGA, conform cărora se deplasează în unul din
+pătrățelele vecine. Dacă în acest pătrat este un obstacol, de exemplu, un perete sau un butoi, are loc un
+accident și robotul iese din funcțiune. Elaborați un program care, cunoscând planul hrubelor, deplasează robotul prin încăperile subterane, de
+la intrarea în hrube la ieșire. Colecția de vinuri fiind foarte bogată, nu se cere vizitarea obligatorie a
+tuturor încăperilor subterane.
+Datele de intrare: Planul hrubelor este desenat pe o foaie de hârtie liniată în pătrățele. Pătrățelele
+hașurate reprezintă obstacolele, iar cele nehașurate - spațiile libere. Pătrățelele de pe perimetrul
+planului, cu excepția celor de intrare sau ieșire, sunt hașurate prin definiție. În formă numerică planul
+hrubelor este redat prin tabloul A cu m linii și n coloane. Elementele A[i,j] ale acestui tablou au
+următoarea semnificație: 0 - spațiu liber; 1 - obstacol; 2 - intrarea în hrube; 3 - ieșirea din hrube. Inițial,
+robotul se află în pătrățelul pentru care A[i,j]=2. Fișierul date.in conține pe prima linie numerele m, n
+separate prin spațiu. Pe următoarele m linii se conțin câte n numere A[i,j] separate prin spațiu.
+Datele de ieșire: Fișierul date.out va conține pe fiecare linie câte una din instrucțiunile SUS, JOS,
+DREAPTA, STÂNGA scrise în ordinea executării lor de către robot.
+Restricții: 5 ≤ m, n ≤ 100. Timpul de execuție nu va depăși 3 secunde.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+using namespace std;
+
+struct Celula {
+    int r, c;
+};
+
+int dr[] = {-1, 1, 0, 0};
+int dc[] = {0, 0, 1, -1};
+string directii[] = {"SUS", "JOS", "DREAPTA", "STÂNGA"};
+
+int main() {
+    ifstream fin("date.in");
+    ofstream fout("date.out");
+
+    int m, n;
+    if (!(fin >> m >> n)) return 0;
+
+    vector&lt;vector&lt;int&gt;&gt; A(m, vector&lt;int&gt;(n));
+    Celula start = {-1, -1}, stop = {-1, -1};
+
+    for (int i = 0; i &lt; m; ++i) {
+        for (int j = 0; j &lt; n; ++j) {
+            fin &gt;&gt; A[i][j];
+            if (A[i][j] == 2) start = {i, j};
+            if (A[i][j] == 3) stop = {i, j};
+        }
+    }
+
+    if (start.r == -1 || stop.r == -1) {
+        fout &lt;&lt; "Nu s-a gasit intrarea sau iesirea" &lt;&lt; endl;
+        return 0;
+    }
+
+    vector&lt;vector&lt;Celula&gt;&gt; parinte(m, vector&lt;Celula&gt;(n, {-1, -1}));
+    vector&lt;vector&lt;int&gt;&gt; dir_folosita(m, vector&lt;int&gt;(n, -1));
+    queue&lt;Celula&gt; q;
+
+    q.push(start);
+    parinte[start.r][start.c] = start;
+
+    bool gasit = false;
+
+    while (!q.empty()) {
+        Celula curent = q.front();
+        q.pop();
+
+        if (curent.r == stop.r && curent.c == stop.c) {
+            gasit = true;
+            break;
+        }
+
+        for (int d = 0; d &lt; 4; ++d) {
+            int nou_r = curent.r + dr[d];
+            int nou_c = curent.c + dc[d];
+
+            if (nou_r &gt;= 0 && nou_r &lt; m && nou_c &gt;= 0 && nou_c &lt; n) {
+                if ((A[nou_r][nou_c] == 0 || A[nou_r][nou_c] == 3) &&
+                    parinte[nou_r][nou_c].r == -1) {
+
+                    parinte[nou_r][nou_c] = curent;
+                    dir_folosita[nou_r][nou_c] = d;
+                    q.push({nou_r, nou_c});
+                }
+            }
+        }
+    }
+
+    if (gasit) {
+        vector&lt;string&gt; drum;
+        Celula curent = stop;
+
+        while (!(curent.r == start.r && curent.c == start.c)) {
+            int d = dir_folosita[curent.r][curent.c];
+            drum.push_back(directii[d]);
+            curent = parinte[curent.r][curent.c];
+        }
+
+        reverse(drum.begin(), drum.end());
+
+        for (const string& ins : drum) {
+            fout &lt;&lt; ins &lt;&lt; "\n";
+        }
+    } else {
+        fout &lt;&lt; "Nu exista drum" &lt;&lt; "\n";
+    }
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m2.7.png" alt="Rezultatul execuției m2.7">
+                    <img src="m2.7in.png" alt="Rezultatul execuției m2.7">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 3 -->
+        <div class="problem-card" id="p3">
+            <div class="problem-header" onclick="toggle('body3', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">03</span>
+                    <div>
+                        <p class="problem-title">Problema m3.7</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body3">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Dintr-un fișier se citesc numele și notele medii a x clase de elevii. Fiecare clasă este formată din
+minim a și maxim b studenți (2 < a < b < 30). Studenții necesită a fi grupați în grupuri de câte x studenți,
+din fiecare grupă este selectat câte un student, astfel încât media notelor grupului să fie egală cu 8.
+Afișați lista tuturor grupelor, care pot fi formate, enumerând numele elevilor din fiecare grupă.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+struct Elev {
+    string nume;
+    int medie;
+};
+
+int n, k;
+vector&lt;Elev&gt; elevi;
+vector&lt;int&gt; curent;
+
+void backtrack(int start) {
+    if ((int)curent.size() == k) {
+        int suma = 0;
+
+        for (int i = 0; i &lt; k; i++) {
+            suma += elevi[curent[i]].medie;
+        }
+
+        double media = (double)suma / k;
+
+        if (media == 8) {
+            cout &lt;&lt; "Grupa: ";
+            for (int i = 0; i &lt; k; i++) {
+                cout &lt;&lt; elevi[curent[i]].nume &lt;&lt; " ";
+            }
+            cout &lt;&lt; "\n";
+        }
+        return;
+    }
+
+    for (int i = start; i &lt; n; i++) {
+        curent.push_back(i);
+        backtrack(i + 1);
+        curent.pop_back();
+    }
+}
+
+int main() {
+    ifstream fin("date.in");
+
+    fin &gt;&gt; n &gt;&gt; k;
+
+    elevi.resize(n);
+
+    for (int i = 0; i &lt; n; i++) {
+        fin &gt;&gt; elevi[i].nume &gt;&gt; elevi[i].medie;
+    }
+
+    backtrack(0);
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m3.7.png" alt="Rezultatul execuției m3.7">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 4 -->
+        <div class="problem-card" id="p4">
+            <div class="problem-header" onclick="toggle('body4', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">04</span>
+                    <div>
+                        <p class="problem-title">Problema m3.33</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body4">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Fiind date n numere naturale, ce algoritm vom utiliza pentru a determina eficient o submulțime
+maximală de numere naturale distincte? Scrieți un program ce va utiliza algoritmul dat.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+
+using namespace std;
+
+int main() {
+    ifstream fin("date.in");
+    ofstream fout("date.out");
+
+    int n;
+    fin &gt;&gt; n;
+
+    vector&lt;int&gt; a(n);
+
+    for (int i = 0; i &lt; n; i++) {
+        fin &gt;&gt; a[i];
+    }
+
+    sort(a.begin(), a.end());
+
+    vector&lt;int&gt; rezultat;
+
+    rezultat.push_back(a[0]);
+
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] != a[i - 1]) {
+            rezultat.push_back(a[i]);
+        }
+    }
+
+    for (int i = 0; i &lt; (int)rezultat.size(); i++) {
+        fout &lt;&lt; rezultat[i] &lt;&lt; " ";
+    }
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m3.33in.png" alt="Rezultatul execuției m3.33">
+                    <img src="m3.33.png" alt="Rezultatul execuției m3.33">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 5 -->
+        <div class="problem-card" id="p5">
+            <div class="problem-header" onclick="toggle('body5', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">05</span>
+                    <div>
+                        <p class="problem-title">Problema m4.7</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body5">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Să se genereze și să se numere toate submulțimile de câte p elemente ale mulțimii {1,2,3,...,n}.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+
+using namespace std;
+
+int n, p;
+int sol[100];
+int cnt = 0;
+
+void afisare() {
+    cnt++;
+    for (int i = 1; i &lt;= p; i++) {
+        cout &lt;&lt; sol[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; "\n";
+}
+
+void back(int k, int start) {
+    if (k == p + 1) {
+        afisare();
+        return;
+    }
+
+    for (int i = start; i &lt;= n; i++) {
+        sol[k] = i;
+        back(k + 1, i + 1);
+    }
+}
+
+int main() {
+    ifstream fin("date.in");
+
+    fin &gt;&gt; n &gt;&gt; p;
+
+    back(1, 1);
+
+    cout &lt;&lt; "Total submultimi: " &lt;&lt; cnt &lt;&lt; "\n";
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m4.7.png" alt="Rezultatul execuției m4.7">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 6 -->
+        <div class="problem-card" id="p6">
+            <div class="problem-header" onclick="toggle('body6', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">06</span>
+                    <div>
+                        <p class="problem-title">Problema m5.19</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body6">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Se citește un vector cu n elemente numere naturale. Să se calculeze CMMDC al elementelor
+vectorului folosind divide et impera.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int cmmdc(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int divide(int st, int dr, vector&lt;int&gt;& v) {
+    if (st == dr) return v[st];
+
+    int mid = (st + dr) / 2;
+
+    int stanga = divide(st, mid, v);
+    int dreapta = divide(mid + 1, dr, v);
+
+    return cmmdc(stanga, dreapta);
+}
+
+int main() {
+    ifstream fin("date.in");
+
+    int n;
+    fin &gt;&gt; n;
+
+    vector&lt;int&gt; v(n);
+
+    for (int i = 0; i &lt; n; i++) {
+        fin &gt;&gt; v[i];
+    }
+
+    cout &lt;&lt; divide(0, n - 1, v);
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m5.19.png" alt="Rezultatul execuției m5.19">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 7 -->
+        <div class="problem-card" id="p7">
+            <div class="problem-header" onclick="toggle('body7', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">07</span>
+                    <div>
+                        <p class="problem-title">Problema m6.7</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body7">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Problema care urmează prezintă o modalitate de compactare a unui fișier oarecare (de date,
+executabil, etc.). După cum se știe, fișierul este reținut pe suport ca o succesiune de 0 și 1. Noi
+dispunem de un set de m secvențe de 0 și 1 din care nu lipsesc secvența care îl conține numai pe 0 și
+secvența care îl conține numai pe 1. Se cere să găsim o descompunere a șirului de 0 și 1 care
+alcătuiește fișierul într-un număr de minim de secvențe din cele m. Dacă rezolvăm această problemă,
+putem înlocui secvența cu o adresă și în acest fel fișierul va deveni o succesiune de adrese (în cazul
+existenței unor secvențe lungi se realizează economia de suport).
+Exemplu: Pentru m=6, secvențele sunt:
+1. 0
+2. 1
+3. 0 0 1
+4. 1 0 0
+5. 1 1 1
+6. 1 0 1
+Fișierul este: 100111001
+Se folosesc secvențele 4 5 și 3.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;climits&gt;
+
+using namespace std;
+
+int main() {
+    int m;
+    cin &gt;&gt; m;
+
+    vector&lt;string&gt; secvente(m);
+
+    for (int i = 0; i &lt; m; i++) {
+        cin &gt;&gt; secvente[i];
+    }
+
+    string s;
+    cin &gt;&gt; s;
+
+    int n = s.size();
+
+    vector&lt;int&gt; dp(n + 1, INT_MAX);
+    vector&lt;int&gt; prev(n + 1, -1);
+    vector&lt;int&gt; used(n + 1, -1);
+
+    dp[0] = 0;
+
+    for (int i = 0; i &lt; n; i++) {
+        if (dp[i] == INT_MAX) continue;
+
+        for (int j = 0; j &lt; m; j++) {
+            int len = secvente[j].size();
+
+            if (i + len &lt;= n) {
+                bool ok = true;
+
+                for (int k = 0; k &lt; len; k++) {
+                    if (s[i + k] != secvente[j][k]) {
+                        ok = false;
+                        break;
+                    }
+                }
+
+                if (ok && dp[i] + 1 &lt; dp[i + len]) {
+                    dp[i + len] = dp[i] + 1;
+                    prev[i + len] = i;
+                    used[i + len] = j;
+                }
+            }
+        }
+    }
+
+    if (dp[n] == INT_MAX) {
+        cout &lt;&lt; "Nu exista solutie";
+        return 0;
+    }
+
+    vector&lt;int&gt; sol;
+    int p = n;
+
+    while (p &gt; 0) {
+        sol.push_back(used[p] + 1);
+        p = prev[p];
+    }
+
+    for (int i = sol.size() - 1; i &gt;= 0; i--) {
+        cout &lt;&lt; sol[i] &lt;&lt; " ";
+    }
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m6.7.png" alt="Rezultatul execuției m6.7">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 8 -->
+        <div class="problem-card" id="p8">
+            <div class="problem-header" onclick="toggle('body8', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">08</span>
+                    <div>
+                        <p class="problem-title">Problema m6.20</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body8">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Problema Rucsacului. Un camion poate transporta T tone de mobilă. Există n piese de mobilă,
+fiecare caracterizată de greutatea G[i] și de valoarea V[i] adusă de transportarea sa. Să se decidă ce
+piese de mobilă vor fi transportate pentru a aduce o valoare maximă (soluție optimă).
+Exemplu:
+Fie cantitatea maximă admisă T = 10, și un număr de piese de mobilă din care putem alege egal cu 6.
+Piesele de mobilă sunt descrise de perechi de forma (greutate, valoare), după cum urmează: (3, 7), (3,
+4), (1, 2), (1, 9), (2, 4), (1, 5).
+Profitul maxim pe care îl putem obține este 29 și acesta se realizează dacă vom transporta obiectele de
+mobilier cu indecșii 1, 2, 4, 5 și 6.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int main() {
+    int T, n;
+    cin &gt;&gt; T &gt;&gt; n;
+
+    vector&lt;int&gt; G(n + 1), V(n + 1);
+
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; G[i] &gt;&gt; V[i];
+    }
+
+    vector&lt;vector&lt;int&gt;&gt; dp(n + 1, vector&lt;int&gt;(T + 1, 0));
+    vector&lt;vector&lt;int&gt;&gt; keep(n + 1, vector&lt;int&gt;(T + 1, 0));
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int w = 0; w &lt;= T; w++) {
+            dp[i][w] = dp[i - 1][w];
+
+            if (w &gt;= G[i]) {
+                int val = dp[i - 1][w - G[i]] + V[i];
+
+                if (val &gt; dp[i][w]) {
+                    dp[i][w] = val;
+                    keep[i][w] = 1;
+                }
+            }
+        }
+    }
+
+    cout &lt;&lt; "Valoare maxima: " &lt;&lt; dp[n][T] &lt;&lt; "\n";
+
+    int w = T;
+
+    cout &lt;&lt; "Obiecte alese: ";
+
+    for (int i = n; i &gt;= 1; i--) {
+        if (keep[i][w] == 1) {
+            cout &lt;&lt; i &lt;&lt; " ";
+            w -= G[i];
+        }
+    }
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="m6.20.png" alt="Rezultatul execuției m6.20">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 9 -->
+        <div class="problem-card" id="p9">
+            <div class="problem-header" onclick="toggle('body9', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">09</span>
+                    <div>
+                        <p class="problem-title">Problema POO 4</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body9">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Sa se dezvolte o aplicatie care preia informatii despre cartile unei biblioteci si tipareste tabele cu cartile care
+au o anumita caracteristica:
+1. Sunt scrise de un autor cerut;
+2. Sunt caracterizate prin o anumita descriere;
+3. Sunt aparute in o perioada de timp data;
+4. Se incadreaza in un anumit domeniu;
+5. Sunt tiparite de o anumita editura.
+Aplicatia trebuie sa permita introducerea de noi carti, actualizarea cartilor.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+struct Carte {
+    string titlu;
+    string autor;
+    string descriere;
+    string domeniu;
+    string editura;
+    int an;
+};
+
+vector&lt;Carte&gt; carti;
+
+void adaugaCarte() {
+    Carte c;
+
+    cout &lt;&lt; "Titlu: ";
+    cin &gt;&gt; c.titlu;
+
+    cout &lt;&lt; "Autor: ";
+    cin &gt;&gt; c.autor;
+
+    cout &lt;&lt; "Descriere: ";
+    cin &gt;&gt; c.descriere;
+
+    cout &lt;&lt; "Domeniu: ";
+    cin &gt;&gt; c.domeniu;
+
+    cout &lt;&lt; "Editura: ";
+    cin &gt;&gt; c.editura;
+
+    cout &lt;&lt; "An: ";
+    cin &gt;&gt; c.an;
+
+    carti.push_back(c);
+}
+
+void afiseaza(Carte c) {
+    cout &lt;&lt; c.titlu &lt;&lt; " | " &lt;&lt; c.autor &lt;&lt; " | " &lt;&lt; c.descriere
+         &lt;&lt; " | " &lt;&lt; c.domeniu &lt;&lt; " | " &lt;&lt; c.editura &lt;&lt; " | " &lt;&lt; c.an &lt;&lt; "\n";
+}
+
+void filtreazaAutor(string a) {
+    for (auto &c : carti) {
+        if (c.autor == a) afiseaza(c);
+    }
+}
+
+void filtreazaDescriere(string d) {
+    for (auto &c : carti) {
+        if (c.descriere == d) afiseaza(c);
+    }
+}
+
+void filtreazaPerioada(int a, int b) {
+    for (auto &c : carti) {
+        if (c.an &gt;= a && c.an &lt;= b) afiseaza(c);
+    }
+}
+
+void filtreazaDomeniu(string d) {
+    for (auto &c : carti) {
+        if (c.domeniu == d) afiseaza(c);
+    }
+}
+
+void filtreazaEditura(string e) {
+    for (auto &c : carti) {
+        if (c.editura == e) afiseaza(c);
+    }
+}
+
+void actualizeaza(int index) {
+    if (index &lt; 0 || index &gt;= (int)carti.size()) return;
+
+    cout &lt;&lt; "Actualizare carte:\n";
+
+    cout &lt;&lt; "Titlu: ";
+    cin &gt;&gt; carti[index].titlu;
+
+    cout &lt;&lt; "Autor: ";
+    cin &gt;&gt; carti[index].autor;
+
+    cout &lt;&lt; "Descriere: ";
+    cin &gt;&gt; carti[index].descriere;
+
+    cout &lt;&lt; "Domeniu: ";
+    cin &gt;&gt; carti[index].domeniu;
+
+    cout &lt;&lt; "Editura: ";
+    cin &gt;&gt; carti[index].editura;
+
+    cout &lt;&lt; "An: ";
+    cin &gt;&gt; carti[index].an;
+}
+
+void meniu() {
+    int opt;
+
+    do {
+        cout &lt;&lt; "\n1.Adauga carte\n";
+        cout &lt;&lt; "2.Filtru autor\n";
+        cout &lt;&lt; "3.Filtru descriere\n";
+        cout &lt;&lt; "4.Filtru perioada\n";
+        cout &lt;&lt; "5.Filtru domeniu\n";
+        cout &lt;&lt; "6.Filtru editura\n";
+        cout &lt;&lt; "7.Actualizare carte\n";
+        cout &lt;&lt; "0.Iesire\n";
+        cout &lt;&lt; "Optiune: ";
+
+        cin &gt;&gt; opt;
+
+        if (opt == 1) adaugaCarte();
+
+        else if (opt == 2) {
+            string a;
+            cin &gt;&gt; a;
+            filtreazaAutor(a);
+        }
+
+        else if (opt == 3) {
+            string d;
+            cin &gt;&gt; d;
+            filtreazaDescriere(d);
+        }
+
+        else if (opt == 4) {
+            int a, b;
+            cin &gt;&gt; a &gt;&gt; b;
+            filtreazaPerioada(a, b);
+        }
+
+        else if (opt == 5) {
+            string d;
+            cin &gt;&gt; d;
+            filtreazaDomeniu(d);
+        }
+
+        else if (opt == 6) {
+            string e;
+            cin &gt;&gt; e;
+            filtreazaEditura(e);
+        }
+
+        else if (opt == 7) {
+            int i;
+            cin &gt;&gt; i;
+            actualizeaza(i);
+        }
+
+    } while (opt != 0);
+}
+
+int main() {
+    meniu();
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="POO4.png" alt="Rezultatul execuției POO 4">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 10 -->
+        <div class="problem-card" id="p10">
+            <div class="problem-header" onclick="toggle('body10', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">10</span>
+                    <div>
+                        <p class="problem-title">Problema POO 15</p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body10">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Sa se realizeze un proiect pentru gestiunea parcului de masini si a curselor pentru o firma de distribute.
+Pentru fiecare autovehicul se cunosc urmatoarele informatii: tipul autovehiculului; numarul de inmatriculare;
+numarul de kilometri parcursi; numele soferului/soferilor;
+Pentru fiecare cursa realizata se cunosc informatiile care se refera la masina cu care
+aceasta cursa a fost sau va fi realizata, cantitatea de combustibil consumata si traseul
+corespunzator cursei.
+Operatii cerute:
+1. alocarea masinilor astfel incat sa se realizeze in mod optim toate cursele;
+2. realizarea unei revizii pentru fiecare masina dupa parcurgerea unui numar de kilometri;
+3. modificare treaseului pentru fiecare cursa astfel incat sa se minimize numarul
+4. de curse;
+5. cautare autoturism dupa numarul de inmatriculare;
+6. cautare autoturism dupa numele soferului;
+
+7. afisarea autoturismelor cu un numar de kilometri mai mare decat o valoare specificata;
+8. sortarea autoturismelor dupa tipul autovehiculului;
+9. alocarea soferilor astfel incat sa nu avem doua autoturisme cu acelasi sofer;</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+using namespace std;
+
+struct Masina {
+    string tip;
+    string nr;
+    int km;
+    string sofer;
+};
+
+vector&lt;Masina&gt; masini;
+
+void adauga(ifstream &fin) {
+    Masina m;
+    fin &gt;&gt; m.tip &gt;&gt; m.nr &gt;&gt; m.km &gt;&gt; m.sofer;
+    masini.push_back(m);
+}
+
+void cautaNr(string nr, ofstream &fout) {
+    for (auto &m : masini) {
+        if (m.nr == nr) {
+            fout &lt;&lt; m.tip &lt;&lt; " " &lt;&lt; m.km &lt;&lt; " " &lt;&lt; m.sofer &lt;&lt; "\n";
+        }
+    }
+}
+
+void cautaSofer(string s, ofstream &fout) {
+    for (auto &m : masini) {
+        if (m.sofer == s) {
+            fout &lt;&lt; m.nr &lt;&lt; " " &lt;&lt; m.tip &lt;&lt; "\n";
+        }
+    }
+}
+
+void pesteKm(int x, ofstream &fout) {
+    for (auto &m : masini) {
+        if (m.km &gt; x) {
+            fout &lt;&lt; m.nr &lt;&lt; " " &lt;&lt; m.km &lt;&lt; "\n";
+        }
+    }
+}
+
+void sortTip() {
+    sort(masini.begin(), masini.end(),
+         [](Masina a, Masina b) {
+             return a.tip &lt; b.tip;
+         });
+}
+
+int main() {
+    ifstream fin("date.in");
+    ofstream fout("date.out");
+
+    int opt;
+
+    while (fin &gt;&gt; opt) {
+
+        if (opt == 1) {
+            adauga(fin);
+        }
+
+        else if (opt == 2) {
+            string nr;
+            fin &gt;&gt; nr;
+            cautaNr(nr, fout);
+        }
+
+        else if (opt == 3) {
+            string s;
+            fin &gt;&gt; s;
+            cautaSofer(s, fout);
+        }
+
+        else if (opt == 4) {
+            int x;
+            fin &gt;&gt; x;
+            pesteKm(x, fout);
+        }
+
+        else if (opt == 5) {
+            sortTip();
+        }
+    }
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="POO15in.png" alt="Rezultatul execuției POO 15">
+                    <img src="POO15.png" alt="Rezultatul execuției POO 15">
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 11 -->
+        <div class="problem-card" id="p11">
+            <div class="problem-header" onclick="toggle('body11', this)">
+                <div class="problem-meta">
+                    <span class="problem-num">11</span>
+                    <div>
+                        <p class="problem-title">Problema POO 8</p>
+                        <p class="problem-desc"></p>
+                    </div>
+                </div>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="problem-body" id="body11">
+                <h3>Condiția problemei</h3>
+                <p class="condition">Se cunosc informatii despre studentii unui an de studiu si notele acestora la sfarsitul unui an de studiu.
+Sa se scrie o aplicatie care asista secretariatul decanatului in evidenta si activitatea sa:
+1. afisarea tuturor studentilor;
+2. clasarea studentilor absolventi, respectiv repetentii;
+3. determinarea numarului de studenti care au media mai mare daca o medie data;
+4. ordonarea studentilor dupa medie;
+5. afisarea studentilor bursieri;
+6. clasarea studentilor dupa numarul de restante;
+7. ordonarea studentilor dupa nota de la o anumita materie.</p>
+                <h3>Cod sursă (C++)</h3>
+                <textarea class="code-editor" spellcheck="false">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+using namespace std;
+
+struct Student {
+    string nume;
+    float medie;
+    int restante;
+    float notaMate;
+};
+
+vector&lt;Student&gt; st;
+
+void afisareTot(ofstream &fout) {
+    for (auto &s : st) {
+        fout &lt;&lt; s.nume &lt;&lt; " " &lt;&lt; s.medie &lt;&lt; " " &lt;&lt; s.restante &lt;&lt; " " &lt;&lt; s.notaMate &lt;&lt; "\n";
+    }
+}
+
+void absolventiSiRepetenti(ofstream &fout) {
+    for (auto &s : st) {
+        if (s.medie &gt;= 5)
+            fout &lt;&lt; "Absolvent: " &lt;&lt; s.nume &lt;&lt; "\n";
+        else
+            fout &lt;&lt; "Repetent: " &lt;&lt; s.nume &lt;&lt; "\n";
+    }
+}
+
+void pesteMedie(float x, ofstream &fout) {
+    int cnt = 0;
+    for (auto &s : st) {
+        if (s.medie &gt; x) cnt++;
+    }
+    fout &lt;&lt; cnt &lt;&lt; "\n";
+}
+
+void sortMedie() {
+    sort(st.begin(), st.end(),
+         [](Student a, Student b) {
+             return a.medie &gt; b.medie;
+         });
+}
+
+void bursieri(ofstream &fout) {
+    for (auto &s : st) {
+        if (s.medie &gt;= 9)
+            fout &lt;&lt; s.nume &lt;&lt; "\n";
+    }
+}
+
+void sortRestante() {
+    sort(st.begin(), st.end(),
+         [](Student a, Student b) {
+             return a.restante &lt; b.restante;
+         });
+}
+
+void sortNotaMate() {
+    sort(st.begin(), st.end(),
+         [](Student a, Student b) {
+             return a.notaMate &gt; b.notaMate;
+         });
+}
+
+int main() {
+    ifstream fin("date.in");
+    ofstream fout("date.out");
+
+    int n;
+    fin &gt;&gt; n;
+
+    st.resize(n);
+
+    for (int i = 0; i &lt; n; i++) {
+        fin &gt;&gt; st[i].nume &gt;&gt; st[i].medie &gt;&gt; st[i].restante &gt;&gt; st[i].notaMate;
+    }
+
+    afisareTot(fout);
+    absolventiSiRepetenti(fout);
+    pesteMedie(7, fout);
+    sortMedie();
+    bursieri(fout);
+    sortRestante();
+    sortNotaMate();
+
+    return 0;
+}</textarea>
+                <h3>Rezultatul execuției</h3>
+                <div class="result-img-box">
+                    <img src="poo8IN.png" alt="Rezultatul execuției Cap. 3">
+                    <img src="POO8.png" alt="Rezultatul execuției Cap. 3">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function toggle(bodyId, header) {
+            var body = document.getElementById(bodyId);
+            var chevron = header.querySelector('.chevron');
+            if (body.style.display === 'block') {
+                body.style.display = 'none';
+                chevron.style.transform = 'rotate(0deg)';
+            } else {
+                body.style.display = 'block';
+                chevron.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
